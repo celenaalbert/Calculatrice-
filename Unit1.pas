@@ -4,22 +4,22 @@ interface
 
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, StdCtrls;
+  Dialogs, Menus, StdCtrls;
 
 type
   TForm1 = class(TForm)
-    Edit1: TEdit;
-    Button1: TButton;
-    Button2: TButton;
-    Button3: TButton;
-    Button4: TButton;
-    Button5: TButton;
-    Button6: TButton;
-    procedure Button1Click(Sender: TObject);
-    procedure Button2Click(Sender: TObject);
-    procedure Button3Click(Sender: TObject);
-    procedure Button4Click(Sender: TObject);
-    procedure Button6Click(Sender: TObject);
+    Memo1: TMemo;
+    MainMenu1: TMainMenu;
+    Nouveau1: TMenuItem;
+    Ouvrir1: TMenuItem;
+    Enregistrer1: TMenuItem;
+    Quitter1: TMenuItem;
+    OpenDialog1: TOpenDialog;
+    SaveDialog1: TSaveDialog;
+    procedure Nouveau1Click(Sender: TObject);
+    procedure Ouvrir1Click(Sender: TObject);
+    procedure Enregistrer1Click(Sender: TObject);
+    procedure Quitter1Click(Sender: TObject);
   private
     { Private declarations }
   public
@@ -33,29 +33,26 @@ implementation
 
 {$R *.dfm}
 
-procedure TForm1.Button1Click(Sender: TObject);
+procedure TForm1.Nouveau1Click(Sender: TObject);
 begin
-Form1.Color := clred;
+  Memo1.Clear;
 end;
 
-procedure TForm1.Button2Click(Sender: TObject);
+procedure TForm1.Ouvrir1Click(Sender: TObject);
 begin
-Form1.Color := clblue;
+     if OpenDialog1.Execute then
+     Memo1.Lines.LoadFromFile(OpenDialog1.FileName);
 end;
 
-procedure TForm1.Button3Click(Sender: TObject);
+procedure TForm1.Enregistrer1Click(Sender: TObject);
 begin
-Form1.Color := clYellow;
+      if SaveDialog1.Execute then
+     Memo1.Lines.SaveToFile(SaveDialog1.FileName);
 end;
 
-procedure TForm1.Button4Click(Sender: TObject);
+procedure TForm1.Quitter1Click(Sender: TObject);
 begin
-Form1.Color:= clgreen;
-end;
-
-procedure TForm1.Button6Click(Sender: TObject);
-begin
-Application.Terminate;
+  Close;
 end;
 
 end.
